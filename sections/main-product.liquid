@@ -144,6 +144,9 @@
               let node;
               while ((node = walker.nextNode())) {
                 const label = node.nodeValue.trim();
+                if (label.includes('توصيل مجاني لجميع مدن المغرب')) {
+                  node.parentElement?.classList.add('lana-delivery-note');
+                }
                 if (label.toLowerCase() === 'required') {
                   node.nodeValue = node.nodeValue.replace(/required/i, 'حقل مطلوب');
                 } else if (label === 'الدفع عند الاستلام') {
