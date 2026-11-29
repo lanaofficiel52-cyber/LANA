@@ -10,7 +10,7 @@
 </head>
 <body>
   {% if settings.announcement_text != blank %}<div class="announcement"><span>{{ settings.announcement_text }}</span></div>{% endif %}
-  <header class="navbar"><a class="logo" href="{{ routes.root_url }}">{{ shop.name | escape }}</a></header>
+  <header class="navbar"><a class="logo" href="{{ routes.root_url }}">LANA</a></header>
   <main id="MainContent" role="main">{{ content_for_layout }}</main>
   <footer>{{ shop.name | escape }}</footer>
 </body>
