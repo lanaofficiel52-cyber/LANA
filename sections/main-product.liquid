@@ -1,5 +1,6 @@
 <section class="product-wrap" id="Product-{{ section.id }}">
   <div class="product">
+    {% assign main_image_id = 'ProductMainImage-' | append: section.id %}
     <div class="gallery">
       <div class="thumbs" aria-label="صور الحقيبة">
         {% for media in product.media limit: 5 %}
@@ -10,7 +11,7 @@
       </div>
       <div class="hero-image">
         {% if product.featured_media %}
-          {{ product.featured_media.preview_image | image_url: width: 1400 | image_tag: id: 'ProductMainImage-' | append: section.id, loading: 'eager', alt: product.featured_media.alt | default: product.title }}
+          {{ product.featured_media.preview_image | image_url: width: 1400 | image_tag: id: main_image_id, loading: 'eager', alt: product.featured_media.alt | default: product.title }}
         {% else %}
           {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {% endif %}
@@ -22,23 +23,16 @@
       <div class="benefits"><div class="benefit">توصيل مجاني</div><div class="benefit">الدفع عند الاستلام، يُسمح بفتح الطلبية</div></div>
       {% form 'product', product, id: 'ProductForm-' | append: section.id %}
         <div class="color-area">
-          <p class="section-label">{{ section.settings.variant_label }}</p>
-          {% unless product.has_only_default_variant %}
-            <div class="variant-options">
-              {% for option in product.options_with_values %}
-                <div><strong>{{ option.name }}</strong><div class="variant-options">
-                  {% for value in option.values %}
-                    <label><input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>{{ value }}</label>
-                  {% endfor %}
-                </div></div>
-              {% endfor %}
-            </div>
-          {% endunless %}
+          <label class="section-label" for="VariantSelect-{{ section.id }}">{{ section.settings.variant_label }}</label>
+          <select id="VariantSelect-{{ section.id }}" name="id" style="display:block;max-width:100%;padding:12px;border:1px solid var(--line);background:white">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} — نفدت الكمية{% endunless %}</option>
+            {% endfor %}
+          </select>
         </div>
         <div class="order-box" id="commande">
           <h2>{{ section.settings.order_heading }}</h2>
           <p class="order-intro">{{ section.settings.order_intro }}</p>
-          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
           <label class="quantity"><span>الكمية</span><input type="number" name="quantity" min="1" value="1"></label>
           <button class="submit" type="submit" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>{% if product.selected_or_first_available_variant.available %}{{ section.settings.button_label }} — {{ product.selected_or_first_available_variant.price | money }}{% else %}نفدت الكمية{% endif %}</button>
           <p class="form-note">توصيل مجاني لجميع مدن المغرب · الدفع عند الاستلام</p>
