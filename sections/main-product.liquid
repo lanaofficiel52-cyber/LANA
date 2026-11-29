@@ -1,6 +1,6 @@
 <section class="product-wrap" id="Product-{{ section.id }}">
+{% assign main_image_id = 'ProductMainImage-' | append: section.id %}
   <div class="product">
-    {% assign main_image_id = 'ProductMainImage-' | append: section.id %}
     <div class="gallery">
       <div class="thumbs" aria-label="صور الحقيبة">
         {% for media in product.media limit: 5 %}
@@ -19,26 +19,29 @@
     </div>
     <div class="details">
       {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif %}
-      <div class="title-price"><h1>{{ product.title | escape }}</h1><div class="price">{{ product.selected_or_first_available_variant.price | money }}{% if product.compare_at_price > product.price %}<span class="compare-price">{{ product.compare_at_price | money }}</span>{% endif %}</div></div>
+      <div class="title-price">
+        <h1>{{ product.title | escape }}</h1>
+        <div class="price">{{ product.selected_or_first_available_variant.price | money }}{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}<span class="compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>{% endif %}</div>
+      </div>
       <div class="benefits"><div class="benefit">توصيل مجاني</div><div class="benefit">الدفع عند الاستلام، يُسمح بفتح الطلبية</div></div>
-      {% assign product_form_id = 'ProductForm-' | append: section.id %}
-      {% form 'product', product, id: product_form_id %}
+      {% if product.variants.size > 1 %}
         <div class="color-area">
           <label class="section-label" for="VariantSelect-{{ section.id }}">{{ section.settings.variant_label }}</label>
-          <select id="VariantSelect-{{ section.id }}" name="id" style="display:block;max-width:100%;padding:12px;border:1px solid var(--line);background:white">
+          <select id="VariantSelect-{{ section.id }}" class="lana-variant-select" name="id">
             {% for variant in product.variants %}
-              <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} — نفدت الكمية{% endunless %}</option>
+              <option value="{{ variant.id }}" {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}{% unless variant.available %} — نفدت الكمية{% endunless %}</option>
             {% endfor %}
           </select>
         </div>
-        <div class="order-box" id="commande">
-          <h2>{{ section.settings.order_heading }}</h2>
-          <p class="order-intro">{{ section.settings.order_intro }}</p>
-          <label class="quantity"><span>الكمية</span><input type="number" name="quantity" min="1" value="1"></label>
-          <button class="submit" type="submit" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>{% if product.selected_or_first_available_variant.available %}{{ section.settings.button_label }} — {{ product.selected_or_first_available_variant.price | money }}{% else %}نفدت الكمية{% endif %}</button>
-          <p class="form-note">توصيل مجاني لجميع مدن المغرب · الدفع عند الاستلام</p>
+      {% endif %}
+      <div class="order-box" id="commande">
+        <h2>{{ section.settings.order_heading }}</h2>
+        <p class="order-intro">{{ section.settings.order_intro }}</p>
+        <div class="webi-form-wrap" dir="rtl">
+          {% content_for 'blocks' %}
         </div>
-      {% endform %}
+        <p class="form-note">توصيل مجاني لجميع مدن المغرب · الدفع عند الاستلام</p>
+      </div>
       {% if section.settings.show_description and product.description != blank %}<div class="product-description rte">{{ product.description }}</div>{% endif %}
     </div>
   </div>
@@ -51,5 +54,18 @@
 </div></section>
 {% endif %}
 {% schema %}
-{"name":"LANA product","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"LANA — COLLECTION"},{"type":"text","id":"variant_label","label":"Variant label","default":"اختاري اللون المناسب لكِ"},{"type":"text","id":"order_heading","label":"Order heading","default":"أكملي طلبك الآن"},{"type":"text","id":"order_intro","label":"Order introduction","default":"أدخلي معلوماتك لإتمام طلب حقيبتك."},{"type":"text","id":"button_label","label":"Add to cart button","default":"أضيفي إلى السلة"},{"type":"checkbox","id":"show_description","label":"Show product description","default":true},{"type":"checkbox","id":"show_features","label":"Show features","default":true},{"type":"text","id":"features_heading","label":"Features heading","default":"مميزات الحقيبة"}],"presets":[{"name":"LANA product"}]}
+{
+  "name": "LANA product",
+  "blocks": [{"type": "@app"}],
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "LANA — COLLECTION"},
+    {"type": "text", "id": "variant_label", "label": "Variant label", "default": "اختاري اللون المناسب لكِ"},
+    {"type": "text", "id": "order_heading", "label": "Order heading", "default": "أكملي طلبك الآن"},
+    {"type": "text", "id": "order_intro", "label": "Order introduction", "default": "أدخلي معلوماتك لإتمام طلب حقيبتك."},
+    {"type": "checkbox", "id": "show_description", "label": "Show product description", "default": true},
+    {"type": "checkbox", "id": "show_features", "label": "Show features", "default": true},
+    {"type": "text", "id": "features_heading", "label": "Features heading", "default": "مميزات الحقيبة"}
+  ],
+  "presets": [{"name": "LANA product"}]
+}
 {% endschema %}

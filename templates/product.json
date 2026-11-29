@@ -1,1 +1,37 @@
-{"sections":{"main":{"type":"main-product","settings":{"eyebrow":"LANA — COLLECTION","variant_label":"اختاري اللون المناسب لكِ","order_heading":"أكملي طلبك الآن","order_intro":"أدخلي معلوماتك لإتمام طلب حقيبتك.","button_label":"أضيفي إلى السلة","show_description":true,"show_features":true,"features_heading":"مميزات الحقيبة"}}},"order":["main"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "webi_leadform_leadform_WxrNc3": {
+          "type": "shopify://apps/webi-leadform/blocks/leadform/3a127389-69cb-41d6-8e5c-10311613fcf7",
+          "settings": {
+            "leadformcodv3": ""
+          }
+        }
+      },
+      "block_order": [
+        "webi_leadform_leadform_WxrNc3"
+      ],
+      "settings": {
+        "eyebrow": "LANA — COLLECTION",
+        "variant_label": "اختاري اللون المناسب لكِ",
+        "order_heading": "أكملي طلبك الآن",
+        "order_intro": "أدخلي معلوماتك لإتمام طلب حقيبتك.",
+        "show_description": true,
+        "show_features": true,
+        "features_heading": "مميزات الحقيبة"
+      }
+    }
+  },
+  "order": ["main"]
+}
