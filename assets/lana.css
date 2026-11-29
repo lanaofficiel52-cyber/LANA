@@ -23,3 +23,14 @@
 .announcement span{display:inline-block;transform-origin:center;animation:lana-heartbeat 2.2s ease-in-out infinite}
 @keyframes lana-heartbeat{0%,42%,100%{transform:scale(1)}8%,24%{transform:scale(1.055)}16%,32%{transform:scale(1.025)}}
 @media(prefers-reduced-motion:reduce){.announcement span{animation:none}}
+
+
+.gallery .thumb{position:relative;overflow:hidden}
+.gallery .thumb.is-active{border:2px solid var(--brown)}
+.thumb-video-icon{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.22);color:#fff;font-size:20px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hero-image{position:relative}
+.hero-media-item{width:100%;height:100%;aspect-ratio:1/1}
+.hero-media-item[hidden]{display:none}
+.hero-media-item>img,.hero-media-item>video,.hero-media-item iframe,.hero-media-item model-viewer{display:block;width:100%;height:100%;object-fit:cover}
+.hero-media-item video{background:#fff}
+.hero-media-item iframe{border:0}
