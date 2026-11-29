@@ -17,7 +17,13 @@
               {% when 'image' %}
                 {{ media | image_url: width: 1400 | image_tag: loading: 'eager', alt: media.alt | default: product.title }}
               {% when 'video' %}
-                {{ media | media_tag: controls: true, preload: 'metadata', image_size: '1400x' }}
+                <div class="lana-video-player" data-lana-player>
+                  {{ media | media_tag: controls: false, preload: 'metadata', image_size: '1400x' }}
+                  <div class="lana-video-controls">
+                    <button type="button" class="lana-play-toggle" aria-label="تشغيل الفيديو" aria-pressed="false"><span class="lana-play-icon">▶</span><span class="lana-pause-icon">Ⅱ</span></button>
+                    <input class="lana-video-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="موضع الفيديو">
+                  </div>
+                </div>
               {% when 'external_video' %}
                 {{ media | media_tag: controls: true, image_size: '1400x' }}
               {% else %}
@@ -37,6 +43,31 @@
         gallery.dataset.initialized = 'true';
         const buttons = gallery.querySelectorAll('[data-media-target]');
         const items = gallery.querySelectorAll('[data-media-item]');
+        gallery.querySelectorAll('[data-lana-player]').forEach((player) => {
+          const video = player.querySelector('video');
+          const toggle = player.querySelector('.lana-play-toggle');
+          const progress = player.querySelector('.lana-video-progress');
+          if (!video || !toggle || !progress) return;
+          const syncPlayState = () => {
+            const playing = !video.paused;
+            toggle.classList.toggle('is-playing', playing);
+            toggle.setAttribute('aria-label', playing ? 'إيقاف الفيديو مؤقتاً' : 'تشغيل الفيديو');
+            toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+          };
+          toggle.addEventListener('click', () => {
+            if (video.paused) video.play();
+            else video.pause();
+          });
+          video.addEventListener('play', syncPlayState);
+          video.addEventListener('pause', syncPlayState);
+          video.addEventListener('ended', syncPlayState);
+          video.addEventListener('timeupdate', () => {
+            if (video.duration) progress.value = (video.currentTime / video.duration) * 100;
+          });
+          progress.addEventListener('input', () => {
+            if (video.duration) video.currentTime = (Number(progress.value) / 100) * video.duration;
+          });
+        });
         buttons.forEach((button) => {
           button.addEventListener('click', () => {
             const target = button.dataset.mediaTarget;
