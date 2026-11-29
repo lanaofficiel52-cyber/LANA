@@ -23,7 +23,6 @@
         "webi_leadform_leadform_WxrNc3"
       ],
       "settings": {
-        "eyebrow": "LANA — COLLECTION",
         "variant_label": "إختر لون الحقيبة :",
         "order_heading": "أكملي طلبك الآن",
         "order_intro": "أدخلي معلوماتك لإتمام طلب حقيبتك.",
@@ -33,5 +32,7 @@
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
