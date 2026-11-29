@@ -91,7 +91,7 @@
         <h1>{{ product.title | escape }}</h1>
         <div class="price">{{ product.selected_or_first_available_variant.price | money }}{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}<span class="compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>{% endif %}</div>
       </div>
-      <div class="benefits"><div class="benefit">توصيل مجاني</div><div class="benefit">الدفع عند الاستلام، يُسمح بفتح الطلبية</div></div>
+      <div class="benefits"><div class="benefit">الدفع عند الاستلام، يُسمح بفتح الطلبية</div></div>
       {% if product.variants.size > 1 %}
         <div class="color-area">
           <label class="section-label" for="VariantSelect-{{ section.id }}">{{ section.settings.variant_label }}</label>
