@@ -1,0 +1,60 @@
+<section class="product-wrap" id="Product-{{ section.id }}">
+  <div class="product">
+    <div class="gallery">
+      <div class="thumbs" aria-label="صور الحقيبة">
+        {% for media in product.media limit: 5 %}
+          <button class="thumb" type="button" onclick="document.getElementById('ProductMainImage-{{ section.id }}').src='{{ media.preview_image | image_url: width: 1200 }}'">
+            {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+          </button>
+        {% endfor %}
+      </div>
+      <div class="hero-image">
+        {% if product.featured_media %}
+          {{ product.featured_media.preview_image | image_url: width: 1400 | image_tag: id: 'ProductMainImage-' | append: section.id, loading: 'eager', alt: product.featured_media.alt | default: product.title }}
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+      </div>
+    </div>
+    <div class="details">
+      {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif %}
+      <div class="title-price"><h1>{{ product.title | escape }}</h1><div class="price">{{ product.selected_or_first_available_variant.price | money }}{% if product.compare_at_price > product.price %}<span class="compare-price">{{ product.compare_at_price | money }}</span>{% endif %}</div></div>
+      <div class="benefits"><div class="benefit">توصيل مجاني</div><div class="benefit">الدفع عند الاستلام، يُسمح بفتح الطلبية</div></div>
+      {% form 'product', product, id: 'ProductForm-' | append: section.id %}
+        <div class="color-area">
+          <p class="section-label">{{ section.settings.variant_label }}</p>
+          {% unless product.has_only_default_variant %}
+            <div class="variant-options">
+              {% for option in product.options_with_values %}
+                <div><strong>{{ option.name }}</strong><div class="variant-options">
+                  {% for value in option.values %}
+                    <label><input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>{{ value }}</label>
+                  {% endfor %}
+                </div></div>
+              {% endfor %}
+            </div>
+          {% endunless %}
+        </div>
+        <div class="order-box" id="commande">
+          <h2>{{ section.settings.order_heading }}</h2>
+          <p class="order-intro">{{ section.settings.order_intro }}</p>
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <label class="quantity"><span>الكمية</span><input type="number" name="quantity" min="1" value="1"></label>
+          <button class="submit" type="submit" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>{% if product.selected_or_first_available_variant.available %}{{ section.settings.button_label }} — {{ product.selected_or_first_available_variant.price | money }}{% else %}نفدت الكمية{% endif %}</button>
+          <p class="form-note">توصيل مجاني لجميع مدن المغرب · الدفع عند الاستلام</p>
+        </div>
+      {% endform %}
+      {% if section.settings.show_description and product.description != blank %}<div class="product-description rte">{{ product.description }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{% if section.settings.show_features %}
+<section class="features"><div class="features-heading"><p class="eyebrow">لانا — التفاصيل</p><h2>{{ section.settings.features_heading }}</h2></div><div class="feature-grid">
+  <article class="feature"><h3>حجم أنيق</h3><p>تصميم عملي وأنيق لحمل أغراضك الأساسية.</p></article>
+  <article class="feature"><h3>ملمس يشبه الشامواه</h3><p>ملمس ناعم بمظهر مخملي راقٍ.</p></article>
+  <article class="feature"><h3>تفاصيل متقنة</h3><p>لمسات ذهبية تضيف أناقة ناعمة للتصميم.</p></article>
+</div></section>
+{% endif %}
+{% schema %}
+{"name":"LANA product","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"LANA — COLLECTION"},{"type":"text","id":"variant_label","label":"Variant label","default":"اختاري اللون المناسب لكِ"},{"type":"text","id":"order_heading","label":"Order heading","default":"أكملي طلبك الآن"},{"type":"text","id":"order_intro","label":"Order introduction","default":"أدخلي معلوماتك لإتمام طلب حقيبتك."},{"type":"text","id":"button_label","label":"Add to cart button","default":"أضيفي إلى السلة"},{"type":"checkbox","id":"show_description","label":"Show product description","default":true},{"type":"checkbox","id":"show_features","label":"Show features","default":true},{"type":"text","id":"features_heading","label":"Features heading","default":"مميزات الحقيبة"}],"presets":[{"name":"LANA product"}]}
+{% endschema %}
