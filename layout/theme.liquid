@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'ar' }}" dir="{% if request.locale.iso_code contains 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_brown }}">
+  <title>{% if page_title %}{{ page_title }} — {% endif %}{{ shop.name }}</title>
+  {{ content_for_header }}
+  {{ 'lana.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+  {% if settings.announcement_text != blank %}<div class="announcement"><span>{{ settings.announcement_text }}</span></div>{% endif %}
+  <header class="navbar"><a class="logo" href="{{ routes.root_url }}">{{ shop.name | escape }}</a></header>
+  <main id="MainContent" role="main">{{ content_for_layout }}</main>
+  <footer>{{ shop.name | escape }}</footer>
+</body>
+</html>
