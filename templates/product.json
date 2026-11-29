@@ -27,7 +27,7 @@
         "variant_label": "إختر لون الحقيبة :",
         "order_heading": "أكملي طلبك الآن",
         "order_intro": "أدخلي معلوماتك لإتمام طلب حقيبتك.",
-        "show_description": true,
+        "show_description": false,
         "show_features": true,
         "features_heading": "مميزات الحقيبة"
       }
