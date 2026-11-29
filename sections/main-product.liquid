@@ -94,13 +94,41 @@
       <div class="benefits"><div class="benefit">الدفع عند الاستلام، يُسمح بفتح الطلبية</div></div>
       {% if product.variants.size > 1 %}
         <div class="color-area">
-          <label class="section-label" for="VariantSelect-{{ section.id }}">{{ section.settings.variant_label }}</label>
-          <select id="VariantSelect-{{ section.id }}" class="lana-variant-select" name="id">
+          <p class="section-label" id="VariantLabel-{{ section.id }}">{{ section.settings.variant_label }}</p>
+          <select id="VariantSelect-{{ section.id }}" class="lana-variant-select" name="id" hidden aria-hidden="true" tabindex="-1">
             {% for variant in product.variants %}
-              <option value="{{ variant.id }}" {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}{% unless variant.available %} — نفدت الكمية{% endunless %}</option>
+              <option value="{{ variant.id }}" {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}</option>
             {% endfor %}
           </select>
+          <div class="variant-swatches" role="group" aria-labelledby="VariantLabel-{{ section.id }}">
+            {% for variant in product.variants %}
+              <button type="button" class="variant-swatch{% if variant.id == product.selected_or_first_available_variant.id %} is-selected{% endif %}" data-variant-id="{{ variant.id }}" aria-pressed="{% if variant.id == product.selected_or_first_available_variant.id %}true{% else %}false{% endif %}" {% unless variant.available %}disabled aria-label="{{ variant.title }} — نفدت الكمية"{% else %}aria-label="{{ variant.title }}"{% endunless %}>
+                {{ variant.title }}
+              </button>
+            {% endfor %}
+          </div>
         </div>
+        <script>
+          (() => {
+            const area = document.querySelector('#Product-{{ section.id }} .color-area');
+            if (!area || area.dataset.initialized === 'true') return;
+            area.dataset.initialized = 'true';
+            const select = area.querySelector('.lana-variant-select');
+            const swatches = area.querySelectorAll('.variant-swatch');
+            swatches.forEach((swatch) => {
+              swatch.addEventListener('click', () => {
+                if (swatch.disabled || !select) return;
+                select.value = swatch.dataset.variantId;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+                swatches.forEach((item) => {
+                  const selected = item === swatch;
+                  item.classList.toggle('is-selected', selected);
+                  item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                });
+              });
+            });
+          })();
+        </script>
       {% endif %}
       <div class="order-box" id="commande">
         <h2>{{ section.settings.order_heading }}</h2>
