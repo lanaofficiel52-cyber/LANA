@@ -144,7 +144,9 @@
               let node;
               while ((node = walker.nextNode())) {
                 const label = node.nodeValue.trim();
-                if (label === 'الدفع عند الاستلام') {
+                if (label.toLowerCase() === 'required') {
+                  node.nodeValue = node.nodeValue.replace(/required/i, 'حقل مطلوب');
+                } else if (label === 'الدفع عند الاستلام') {
                   node.nodeValue = node.nodeValue.replace('الدفع عند الاستلام', 'معلومات الزبون :');
                 } else if (label === 'اطلب الآن - الدفع عند الاستلام') {
                   node.nodeValue = node.nodeValue.replace('اطلب الآن - الدفع عند الاستلام', 'إضغط هنا للطلب');
