@@ -1,1 +1,19 @@
-[{"name":"theme_info","theme_name":"LANA","theme_version":"1.0.0","theme_author":"LANA","theme_documentation_url":"https://help.shopify.com/en/manual/online-store/themes"},{"name":"Brand colors","settings":[{"type":"color","id":"color_brown","label":"Brand brown","default":"#553728"}]},{"name":"Announcement bar","settings":[{"type":"text","id":"announcement_text","label":"Announcement text","default":"التوصيل مجاني فالمغرب كامل 🇲🇦"}]}]
+[
+  {
+    "name": "LANA — Paramètres généraux",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_brown",
+        "label": "Couleur principale",
+        "default": "#553728"
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Texte de la barre d’annonce",
+        "default": "التوصيل مجاني فالمغرب كامل 🇲🇦"
+      }
+    ]
+  }
+]
