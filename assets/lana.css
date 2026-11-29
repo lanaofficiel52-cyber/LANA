@@ -48,3 +48,5 @@
 .lana-play-toggle.is-playing .lana-play-icon{display:none}
 .lana-play-toggle.is-playing .lana-pause-icon{display:inline}
 .lana-video-progress{position:absolute;left:15px;bottom:14px;width:calc(100% - 30px);height:4px;margin:0;accent-color:#fff;cursor:pointer;pointer-events:auto}
+
+.webi-form-wrap .lana-delivery-note{display:block!important;margin-bottom:3px!important;padding-bottom:0!important}
