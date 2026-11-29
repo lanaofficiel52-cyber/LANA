@@ -1,0 +1,43 @@
+<section class="home-products" aria-labelledby="LanaProductsHeading-{{ section.id }}">
+  <div class="home-products-heading">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 id="LanaProductsHeading-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {% if section.settings.description != blank %}<p>{{ section.settings.description }}</p>{% endif %}
+  </div>
+  {% assign catalog = collections['all'] %}
+  {% if catalog != blank and catalog.products_count > 0 %}
+    <div class="home-product-grid">
+      {% for item in catalog.products limit: section.settings.products_to_show %}
+        <a class="home-product-card" href="{{ item.url }}">
+          <div class="home-product-image">
+            {% if item.featured_image %}
+              {{ item.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: item.featured_image.alt | default: item.title }}
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+          <div class="home-product-info">
+            <h3>{{ item.title | escape }}</h3>
+            <p class="home-product-price">{{ item.price | money }}</p>
+            <span class="home-product-link">{{ section.settings.card_button }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="home-products-empty">ستظهر المنتجات هنا قريباً.</p>
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "LANA products",
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "LANA — COLLECTION"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "اكتشفي تشكيلتنا"},
+    {"type": "text", "id": "description", "label": "Description", "default": "اختاري القطعة التي تكمل أناقتك."},
+    {"type": "range", "id": "products_to_show", "label": "Products to show", "min": 1, "max": 12, "step": 1, "default": 8},
+    {"type": "text", "id": "card_button", "label": "Card link label", "default": "اكتشفي المنتج"}
+  ],
+  "presets": [{"name": "LANA products"}]
+}
+{% endschema %}
