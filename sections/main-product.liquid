@@ -139,17 +139,27 @@
             const form = document.querySelector('#Product-{{ section.id }} .webi-form-wrap');
             if (!form || form.dataset.headingObserver === 'true') return;
             form.dataset.headingObserver = 'true';
-            const replaceHeading = () => {
+            const replaceFormLabels = () => {
               const walker = document.createTreeWalker(form, NodeFilter.SHOW_TEXT);
               let node;
               while ((node = walker.nextNode())) {
-                if (node.nodeValue.trim() === 'الدفع عند الاستلام') {
+                const label = node.nodeValue.trim();
+                if (label === 'الدفع عند الاستلام') {
                   node.nodeValue = node.nodeValue.replace('الدفع عند الاستلام', 'معلومات الزبون :');
+                } else if (label === 'اطلب الآن - الدفع عند الاستلام') {
+                  node.nodeValue = node.nodeValue.replace('اطلب الآن - الدفع عند الاستلام', 'إضغط هنا للطلب');
                 }
               }
+              form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach((control) => {
+                if (control.tagName === 'INPUT') {
+                  if (control.value.trim() === 'اطلب الآن - الدفع عند الاستلام') control.value = 'إضغط هنا للطلب';
+                } else if (control.textContent.trim().replace(/\\s+/g, ' ') === 'اطلب الآن - الدفع عند الاستلام') {
+                  control.textContent = 'إضغط هنا للطلب';
+                }
+              });
             };
-            replaceHeading();
-            new MutationObserver(replaceHeading).observe(form, { childList: true, characterData: true, subtree: true });
+            replaceFormLabels();
+            new MutationObserver(replaceFormLabels).observe(form, { childList: true, characterData: true, subtree: true });
           })();
         </script>
         <p class="form-note">توصيل مجاني لجميع مدن المغرب · الدفع عند الاستلام</p>
