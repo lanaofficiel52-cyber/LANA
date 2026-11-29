@@ -134,6 +134,24 @@
         <div class="webi-form-wrap" dir="rtl">
           {% content_for 'blocks' %}
         </div>
+        <script>
+          (() => {
+            const form = document.querySelector('#Product-{{ section.id }} .webi-form-wrap');
+            if (!form || form.dataset.headingObserver === 'true') return;
+            form.dataset.headingObserver = 'true';
+            const replaceHeading = () => {
+              const walker = document.createTreeWalker(form, NodeFilter.SHOW_TEXT);
+              let node;
+              while ((node = walker.nextNode())) {
+                if (node.nodeValue.trim() === 'الدفع عند الاستلام') {
+                  node.nodeValue = node.nodeValue.replace('الدفع عند الاستلام', 'معلومات الزبون :');
+                }
+              }
+            };
+            replaceHeading();
+            new MutationObserver(replaceHeading).observe(form, { childList: true, characterData: true, subtree: true });
+          })();
+        </script>
         <p class="form-note">توصيل مجاني لجميع مدن المغرب · الدفع عند الاستلام</p>
       </div>
       {% if section.settings.show_description and product.description != blank %}<div class="product-description rte">{{ product.description }}</div>{% endif %}
