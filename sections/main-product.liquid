@@ -87,7 +87,6 @@
       })();
     </script>
     <div class="details">
-      {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif %}
       <div class="title-price">
         <h1>{{ product.title | escape }}</h1>
         <div class="price">{{ product.selected_or_first_available_variant.price | money }}{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}<span class="compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>{% endif %}</div>
@@ -127,7 +126,6 @@
   "name": "LANA product",
   "blocks": [{"type": "@app"}],
   "settings": [
-    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "LANA — COLLECTION"},
     {"type": "text", "id": "variant_label", "label": "Variant label", "default": "اختاري اللون المناسب لكِ"},
     {"type": "text", "id": "order_heading", "label": "Order heading", "default": "أكملي طلبك الآن"},
     {"type": "text", "id": "order_intro", "label": "Order introduction", "default": "أدخلي معلوماتك لإتمام طلب حقيبتك."},
