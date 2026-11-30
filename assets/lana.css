@@ -73,3 +73,11 @@ body:has(.lana-sticky-actions){padding-bottom:86px}
 .feature{text-align:right;padding:5px 14px}
 .feature p{margin:0;text-align:right;font-size:15px;line-height:1.45;color:var(--muted)}
 .feature p::before{content:"•";display:inline-block;margin-left:8px;color:var(--brown);font-size:18px}
+
+/* Avis clientes LANA */
+.lana-reviews{max-width:760px;margin:0 auto 70px;padding:24px 18px 40px;border-top:1px solid var(--line)}
+.lana-reviews-heading{text-align:center;margin:0 0 20px}
+.lana-reviews-heading h2{font:400 30px Georgia,serif;color:var(--brown);margin:0}
+.lana-reviews-list{display:flex;flex-direction:column;align-items:center;gap:16px}
+.lana-reviews-list img{display:block;width:100%;max-width:440px;height:auto;object-fit:contain;border-radius:12px}
+@media(max-width:520px){.lana-reviews{padding:20px 13px 32px;margin-bottom:55px}.lana-reviews-heading h2{font-size:27px}.lana-reviews-list{gap:12px}.lana-reviews-list img{max-width:100%;border-radius:9px}}
