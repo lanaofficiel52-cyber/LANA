@@ -50,15 +50,32 @@
         const buttons = gallery.querySelectorAll('[data-media-target]');
         const items = gallery.querySelectorAll('[data-media-item]');
         const thumbsViewport = gallery.querySelector('[data-thumbs-viewport]');
-        const scrollThumbnails = (direction) => {
-          if (!thumbsViewport) return;
-          thumbsViewport.scrollBy({
-            top: direction * Math.max(120, thumbsViewport.clientHeight * 0.7),
-            behavior: 'smooth'
-          });
+        const thumbsTrack = gallery.querySelector('.thumbs-list');
+        const thumbs = Array.from(gallery.querySelectorAll('[data-media-target]'));
+        let thumbIndex = 0;
+        const updateThumbSlider = () => {
+          if (!thumbsViewport || !thumbsTrack || !thumbs.length) return;
+          const step = thumbs[0].getBoundingClientRect().height +
+            (parseFloat(getComputedStyle(thumbsTrack).rowGap) || 12);
+          const visibleCount = Math.max(1, Math.floor((thumbsViewport.clientHeight + 12) / step));
+          const maxIndex = Math.max(0, thumbs.length - visibleCount);
+          thumbIndex = Math.min(maxIndex, Math.max(0, thumbIndex));
+          thumbsTrack.style.transform = 'translateY(-' + (thumbIndex * step) + 'px)';
+          const up = gallery.querySelector('[data-thumbs-up]');
+          const down = gallery.querySelector('[data-thumbs-down]');
+          if (up) up.disabled = thumbIndex === 0;
+          if (down) down.disabled = thumbIndex === maxIndex;
         };
-        gallery.querySelector('[data-thumbs-up]')?.addEventListener('click', () => scrollThumbnails(-1));
-        gallery.querySelector('[data-thumbs-down]')?.addEventListener('click', () => scrollThumbnails(1));
+        gallery.querySelector('[data-thumbs-up]')?.addEventListener('click', () => {
+          thumbIndex -= 1;
+          updateThumbSlider();
+        });
+        gallery.querySelector('[data-thumbs-down]')?.addEventListener('click', () => {
+          thumbIndex += 1;
+          updateThumbSlider();
+        });
+        window.addEventListener('resize', updateThumbSlider);
+        requestAnimationFrame(updateThumbSlider);
         gallery.querySelectorAll('[data-lana-player]').forEach((player) => {
           const video = player.querySelector('video');
           if (video) { video.muted = true; video.defaultMuted = true; video.volume = 0; video.setAttribute('muted', ''); }
