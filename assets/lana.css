@@ -55,7 +55,7 @@
 
 
 .lana-sticky-actions{position:fixed;z-index:100;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:85fr 15fr;gap:8px;align-items:stretch;width:min(500px,calc(100% - 32px));min-height:54px}
-.lana-sticky-order{display:flex;align-items:center;justify-content:center;min-width:0;min-height:54px;padding:13px 12px;border-radius:5px;background:var(--brown);color:#fff;text-align:center;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:21px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.2);transition:background .2s ease}
+.lana-sticky-order{display:flex;align-items:center;justify-content:center;justify-self:center;width:94%;min-width:0;min-height:46px;padding:9px 8px;border-radius:5px;background:var(--brown);color:#fff;text-align:center;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.2);transition:background .2s ease}
 .lana-sticky-order__text{display:inline-block;animation:lana-cta-text-pulse 1.6s ease-in-out infinite;transform-origin:center}
 @keyframes lana-cta-text-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 @media(prefers-reduced-motion:reduce){.lana-sticky-order__text{animation:none}}
