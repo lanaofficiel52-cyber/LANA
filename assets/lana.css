@@ -81,3 +81,8 @@ body:has(.lana-sticky-actions){padding-bottom:86px}
 .lana-reviews-list{display:flex;flex-direction:column;align-items:center;gap:16px}
 .lana-reviews-list img{display:block;width:100%;max-width:440px;height:auto;object-fit:contain;border-radius:12px}
 @media(max-width:520px){.lana-reviews{padding:20px 13px 32px;margin-bottom:55px}.lana-reviews-heading h2{font-size:27px}.lana-reviews-list{gap:12px}.lana-reviews-list img{max-width:100%;border-radius:9px}}
+
+/* Espacement de 13px entre مميزات الحقيبة et آراء زبوناتنا */
+.features{margin-bottom:13px;padding-bottom:0}
+.lana-reviews{padding-top:0}
+@media(max-width:520px){.features{margin-bottom:13px;padding-bottom:0}.lana-reviews{padding-top:0}}
