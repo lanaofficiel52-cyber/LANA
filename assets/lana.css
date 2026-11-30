@@ -86,3 +86,7 @@ body:has(.lana-sticky-actions){padding-bottom:86px}
 .features{margin-bottom:13px;padding-bottom:0}
 .lana-reviews{padding-top:0}
 @media(max-width:520px){.features{margin-bottom:13px;padding-bottom:0}.lana-reviews{padding-top:0}}
+
+/* Masquer le bouton de lecture pendant la vidéo; toucher la vidéo pour le réafficher */
+.lana-video-player.is-playing:not(.show-controls) .lana-play-toggle{opacity:0;visibility:hidden;pointer-events:none}
+.lana-play-toggle{transition:opacity .18s ease,visibility .18s ease}
