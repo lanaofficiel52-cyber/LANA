@@ -59,7 +59,7 @@
 .lana-sticky-order:hover{background:var(--brown2);color:#fff}
 .lana-sticky-order:focus-visible,.lana-sticky-whatsapp:focus-visible{outline:3px solid #c9a889;outline-offset:3px}
 .lana-sticky-whatsapp{display:flex;align-items:center;justify-content:center;min-width:0;color:#25D366;background:transparent;text-decoration:none}
-.lana-sticky-whatsapp img{display:block;width:100%;max-width:52px;height:auto;object-fit:contain}
+.lana-sticky-whatsapp img{display:block;width:100%;max-width:none;height:100%;max-height:54px;object-fit:contain}
 .lana-sticky-whatsapp:hover{color:#1da851}
 #commande{scroll-margin-top:24px}
 body:has(.lana-sticky-actions){padding-bottom:86px}
