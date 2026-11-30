@@ -95,7 +95,7 @@
     <div class="details">
       <div class="title-price">
         <h1>{{ product.title | escape }}</h1>
-        <div class="price">{{ product.selected_or_first_available_variant.price | money }}{% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}<span class="compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>{% endif %}</div>
+        <div class="price">249 درهم</div>
       </div>
       <div class="benefits"><div class="benefit">الدفع عند الاستلام، يُسمح بفتح الطلبية</div></div>
       {% if product.variants.size > 1 %}
@@ -199,7 +199,7 @@
   <div class="lana-reviews-list">
     <img src="https://cdn.shopify.com/s/files/1/0836/4516/9916/files/lana-avis-client-1.webp?v=1796032788" alt="رأي زبونة بعد استلام طلبها من LANA" loading="lazy" width="691" height="1536">
     <img src="https://cdn.shopify.com/s/files/1/0836/4516/9916/files/lana-avis-client-2.webp?v=1796032792" alt="رسالة من زبونة حول تجربتها مع LANA" loading="lazy" width="691" height="1536">
-    <img src="https://cdn.shopify.com/s/files/1/0836/4516/9916/files/lana-avis-client-3.webp?v=1796032796" alt="رسالة شكر من زبونة LANA" loading="lazy" width="691" height="1536">
+    <img src="https://cdn.shopify.com/s/files/1/0836/4516/9916/files/lana-avis-client-3.webp" alt="رسالة شكر من زبونة LANA" loading="lazy" width="691" height="1536">
   </div>
 </section>
 {% schema %}
@@ -216,4 +216,3 @@
   ],
   "presets": [{"name": "LANA product"}]
 }
-{% endschema %}
