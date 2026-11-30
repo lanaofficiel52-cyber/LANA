@@ -3,12 +3,18 @@
   <div class="product">
     <div class="gallery" data-lana-gallery>
       <div class="thumbs" aria-label="صور وفيديوهات الحقيبة">
-        {% for media in product.media limit: 10 %}
-          <button class="thumb{% if media.id == product.featured_media.id %} is-active{% endif %}" type="button" data-media-target="{{ media.id }}" aria-label="{% if media.media_type == 'video' or media.media_type == 'external_video' %}تشغيل الفيديو{% else %}عرض الصورة{% endif %}">
-            {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
-            {% if media.media_type == 'video' or media.media_type == 'external_video' %}<span class="thumb-video-icon" aria-hidden="true">▶</span>{% endif %}
-          </button>
-        {% endfor %}
+        <button class="thumbs-arrow" type="button" data-thumbs-up aria-label="الصور السابقة">▲</button>
+        <div class="thumbs-viewport" data-thumbs-viewport>
+          <div class="thumbs-list">
+            {% for media in product.media limit: 10 %}
+              <button class="thumb{% if media.id == product.featured_media.id %} is-active{% endif %}" type="button" data-media-target="{{ media.id }}" aria-label="{% if media.media_type == 'video' or media.media_type == 'external_video' %}تشغيل الفيديو{% else %}عرض الصورة{% endif %}">
+                {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+                {% if media.media_type == 'video' or media.media_type == 'external_video' %}<span class="thumb-video-icon" aria-hidden="true">▶</span>{% endif %}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+        <button class="thumbs-arrow" type="button" data-thumbs-down aria-label="الصور التالية">▼</button>
       </div>
       <div class="hero-image">
         {% for media in product.media limit: 10 %}
@@ -43,6 +49,16 @@
         gallery.dataset.initialized = 'true';
         const buttons = gallery.querySelectorAll('[data-media-target]');
         const items = gallery.querySelectorAll('[data-media-item]');
+        const thumbsViewport = gallery.querySelector('[data-thumbs-viewport]');
+        const scrollThumbnails = (direction) => {
+          if (!thumbsViewport) return;
+          thumbsViewport.scrollBy({
+            top: direction * Math.max(120, thumbsViewport.clientHeight * 0.7),
+            behavior: 'smooth'
+          });
+        };
+        gallery.querySelector('[data-thumbs-up]')?.addEventListener('click', () => scrollThumbnails(-1));
+        gallery.querySelector('[data-thumbs-down]')?.addEventListener('click', () => scrollThumbnails(1));
         gallery.querySelectorAll('[data-lana-player]').forEach((player) => {
           const video = player.querySelector('video');
           if (video) { video.muted = true; video.defaultMuted = true; video.volume = 0; video.setAttribute('muted', ''); }
