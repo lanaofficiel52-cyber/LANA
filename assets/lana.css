@@ -67,3 +67,9 @@
 #commande{scroll-margin-top:24px}
 body:has(.lana-sticky-actions){padding-bottom:86px}
 @media(prefers-reduced-motion:no-preference){html:has(.lana-sticky-actions){scroll-behavior:smooth}}
+
+/* Ajustement de la liste des caractéristiques */
+.feature-grid{gap:2px}
+.feature{text-align:right;padding:5px 14px}
+.feature p{margin:0;text-align:right;font-size:15px;line-height:1.45;color:var(--muted)}
+.feature p::before{content:"•";display:inline-block;margin-left:8px;color:var(--brown);font-size:18px}
