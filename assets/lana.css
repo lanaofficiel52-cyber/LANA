@@ -93,3 +93,9 @@ body:has(.lana-sticky-actions){padding-bottom:86px}
 
 /* La barre de progression vidéo se remplit de gauche à droite */
 .lana-video-progress{direction:ltr;left:15px;right:15px;width:calc(100% - 30px)}
+
+
+/* Logo officiel LANA dans la barre de navigation */
+.navbar .logo{display:flex;align-items:center;justify-content:center;line-height:0;letter-spacing:normal}
+.navbar-logo{display:block;width:auto;height:48px;max-width:min(220px,70vw);object-fit:contain}
+@media(max-width:520px){.navbar-logo{height:42px;max-width:68vw}}
