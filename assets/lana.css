@@ -30,25 +30,30 @@
 @media(prefers-reduced-motion:reduce){.announcement span{animation:none}}
 
 
+/* Carousel vertical : les miniatures gardent leur taille naturelle */
 .gallery{align-items:stretch}
 .gallery .thumbs{
+  display:flex;
+  flex-direction:column;
+  align-self:stretch;
   height:100%;
   min-height:0;
   max-height:100%;
-  display:grid;
-  grid-template-rows:30px minmax(0,1fr) 30px;
   gap:8px;
   overflow:hidden;
 }
 .thumbs-viewport{
+  flex:1 1 0;
+  height:0;
   min-height:0;
   overflow-y:auto;
   overscroll-behavior:contain;
   scrollbar-width:none;
 }
 .thumbs-viewport::-webkit-scrollbar{display:none}
-.thumbs-list{display:flex;flex-direction:column;gap:12px}
+.thumbs-list{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 .thumbs-arrow{
+  flex:0 0 30px;
   width:100%;
   min-height:30px;
   padding:0;
@@ -62,8 +67,17 @@
   place-items:center;
 }
 .thumbs-arrow:hover{background:#f7f3ef}
-.gallery .thumb{position:relative;overflow:hidden;flex:0 0 auto}
+.gallery .thumb{
+  position:relative;
+  overflow:hidden;
+  flex:0 0 auto;
+  width:78px;
+  height:92px;
+}
+.gallery .thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .gallery .thumb.is-active{border:2px solid var(--brown)}
+@media(max-width:800px){.gallery .thumb{width:62px;height:74px}}
+@media(max-width:520px){.gallery .thumb{width:54px;height:65px}}
 .thumb-video-icon{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.22);color:#fff;font-size:20px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .hero-image{position:relative}
 .hero-media-item{width:100%;height:100%;aspect-ratio:1/1}
