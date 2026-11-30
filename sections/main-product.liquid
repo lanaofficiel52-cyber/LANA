@@ -51,6 +51,7 @@
           if (!video || !toggle || !progress) return;
           const syncPlayState = () => {
             const playing = !video.paused;
+            toggle.classList.toggle('is-playing', playing);
             player.classList.toggle('is-playing', playing);
             if (playing) player.classList.remove('show-controls');
             else player.classList.add('show-controls');
