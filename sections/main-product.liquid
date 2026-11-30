@@ -6,7 +6,7 @@
         <button class="thumbs-arrow" type="button" data-thumbs-up aria-label="الصور السابقة">▲</button>
         <div class="thumbs-viewport" data-thumbs-viewport>
           <div class="thumbs-list">
-            {% for media in product.media limit: 10 %}
+            {% for media in product.media %}
               <button class="thumb{% if media.id == product.featured_media.id %} is-active{% endif %}" type="button" data-media-target="{{ media.id }}" aria-label="{% if media.media_type == 'video' or media.media_type == 'external_video' %}تشغيل الفيديو{% else %}عرض الصورة{% endif %}">
                 {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
                 {% if media.media_type == 'video' or media.media_type == 'external_video' %}<span class="thumb-video-icon" aria-hidden="true">▶</span>{% endif %}
@@ -17,7 +17,7 @@
         <button class="thumbs-arrow" type="button" data-thumbs-down aria-label="الصور التالية">▼</button>
       </div>
       <div class="hero-image">
-        {% for media in product.media limit: 10 %}
+        {% for media in product.media %}
           <div class="hero-media-item{% if media.id == product.featured_media.id %} is-active{% endif %}" data-media-item="{{ media.id }}" {% unless media.id == product.featured_media.id %}hidden{% endunless %}>
             {% case media.media_type %}
               {% when 'image' %}
