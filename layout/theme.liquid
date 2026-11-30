@@ -10,7 +10,7 @@
 </head>
 <body>
   {% if settings.announcement_text != blank %}<div class="announcement"><span>{{ settings.announcement_text }}</span></div>{% endif %}
-  <header class="navbar"><a class="logo" href="{{ routes.root_url }}">LANA</a></header>
+  <header class="navbar"><a class="logo" href="{{ routes.root_url }}" aria-label="LANA - Accueil"><img class="navbar-logo" src="https://cdn.shopify.com/s/files/1/0836/4516/9916/files/lana-logo.jpg?v=1795977833" alt="Logo LANA" width="2048" height="1022"></a></header>
   <main id="MainContent" role="main">{{ content_for_layout }}</main>
   <footer>LANA</footer>
 </body>
